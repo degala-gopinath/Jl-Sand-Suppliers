@@ -3,15 +3,20 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
     <title>JL Sand Suppliers Hyderabad | River Sand, M Sand, Aggregates, Bricks &amp; Lorry Delivery</title>
+
     <meta name="description" content="JL Sand Suppliers, Hyderabad — river sand, M sand / robo sand, P sand, crushed aggregates (10mm, 20mm, 40mm), Karimnagar red bricks, kankara and crusher dust with 10-wheel &amp; 14-wheel lorry delivery since 2009. Call or WhatsApp +91 76749 34373 for today's rate." />
+
     <meta name="keywords" content="JL Sand Suppliers, river sand Hyderabad, M sand Hyderabad, robo sand, P sand, aggregates jelly 20mm, red bricks Karimnagar, kankara, crusher dust, sand lorry delivery Hyderabad, construction material suppliers Secunderabad Cyberabad" />
+
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
     <meta name="author" content="JL Sand Suppliers" />
     <meta name="geo.region" content="IN-TG" />
     <meta name="geo.placename" content="Hyderabad, Telangana" />
     <meta name="geo.position" content="17.385044;78.486671" />
     <meta name="ICBM" content="17.385044, 78.486671" />
+
     <link rel="canonical" href="https://jlsandsuppliers.com/" />
     <meta name="theme-color" content="#050a35" />
 
@@ -33,34 +38,93 @@
     <meta name="twitter:description" content="River sand, M sand, aggregates, bricks &amp; lorry transport across Hyderabad since 2009. Call +91 76749 34373 for today's rate." />
     <meta name="twitter:image" content="https://jlsandsuppliers.com/assets/images/hero-quarry.webp" />
 
+    <!-- Favicon -->
     <link rel="icon" type="image/png" href="/assets/images/favicon.png" />
     <link rel="apple-touch-icon" href="/assets/images/favicon.png" />
-    <!-- Each route's hero photo is its largest element (LCP). Start downloading it at top priority, at the
-         right size for the screen, before any JavaScript runs. Keep this map in step with the PageHero images. -->
+
+    <!-- Brand background before React loads -->
+    <style>
+      html, body {
+        background: #050a35;
+        margin: 0;
+      }
+    </style>
+
+    <!-- Hero image preloading -->
     <script>
       (function () {
-        var h = location.hash, p = (h && h.charAt(1) === '/') ? h.slice(1) : location.pathname;
-        p = p.replace(/\/index\.html$/, '/').replace(/\/+$/, '') || '/';
+        var h = location.hash,
+          p = (h && h.charAt(1) === '/')
+            ? h.slice(1)
+            : location.pathname;
+
+        p = p.replace(/\/index\.html$/, '/')
+             .replace(/\/+$/, '') || '/';
+
         var map = {
-          '/': 'hero-quarry', '/products': 'aggregates', '/lorry-delivery': 'sand-lorry', '/prices': 'm-sand',
-          '/services': 'services/02-commercial-construction', '/delivery-areas': 'services/08-construction-site-delivery',
-          '/about': 'hero-loading', '/reviews-faq': 'services/01-residential-construction', '/contact': 'hero-unloading'
+          '/': 'hero-quarry',
+          '/products': 'aggregates',
+          '/lorry-delivery': 'sand-lorry',
+          '/prices': 'm-sand',
+          '/services': 'services/02-commercial-construction',
+          '/delivery-areas': 'services/08-construction-site-delivery',
+          '/about': 'hero-loading',
+          '/reviews-faq': 'services/01-residential-construction',
+          '/contact': 'hero-unloading'
         };
+
         var m = p.match(/^\/products\/([a-z-]+)$/);
         var img = m ? m[1] : map[p];
+
         if (!img) return;
-        var b = '/assets/images/' + img, l = document.createElement('link');
-        l.rel = 'preload'; l.as = 'image'; l.setAttribute('fetchpriority', 'high'); l.href = b + '.webp';
-        l.setAttribute('imagesrcset', b + '-640.webp 640w, ' + b + '-1280.webp 1280w, ' + b + '.webp 1920w');
+
+        var b = '/assets/images/' + img;
+        var l = document.createElement('link');
+
+        l.rel = 'preload';
+        l.as = 'image';
+        l.setAttribute('fetchpriority', 'high');
+        l.href = b + '.webp';
+
+        l.setAttribute(
+          'imagesrcset',
+          b + '-640.webp 640w, ' +
+          b + '-1280.webp 1280w, ' +
+          b + '.webp 1920w'
+        );
+
         l.setAttribute('imagesizes', '100vw');
+
         document.head.appendChild(l);
       })();
     </script>
-    <!-- Self-hosted WOFF2 fonts (font-display: swap), no third-party request. Preload the three used above the fold. -->
-    <link rel="preload" href="/fonts/archivo-black-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href="/fonts/plus-jakarta-sans-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href="/fonts/plus-jakarta-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
 
+    <!-- Font preloading -->
+    <link
+      rel="preload"
+      href="/fonts/archivo-black-latin-400-normal.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+
+    <link
+      rel="preload"
+      href="/fonts/plus-jakarta-sans-latin-700-normal.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+
+    <link
+      rel="preload"
+      href="/fonts/plus-jakarta-sans-latin-400-normal.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+
+    <!-- Structured SEO Data -->
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -72,7 +136,7 @@
           "url": "https://jlsandsuppliers.com/",
           "logo": "https://jlsandsuppliers.com/assets/images/jl-logo-mark.png",
           "image": "https://jlsandsuppliers.com/assets/images/hero-quarry.webp",
-          "description": "Construction material supplier and sand lorry transport service in Hyderabad since 2009 — supplying river sand, M sand, aggregates, red bricks, kankara and crusher dust.",
+          "description": "Construction material supplier and sand lorry transport service in Hyderabad since 2009 — supplying river sand, M sand, aggregates, bricks, kankara and crusher dust.",
           "telephone": "+917674934373",
           "email": "njlsandsupplyers@gmail.com",
           "foundingDate": "2009",
@@ -90,7 +154,15 @@
           ],
           "openingHoursSpecification": {
             "@type": "OpeningHoursSpecification",
-            "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
+            "dayOfWeek": [
+              "Monday",
+              "Tuesday",
+              "Wednesday",
+              "Thursday",
+              "Friday",
+              "Saturday",
+              "Sunday"
+            ],
             "opens": "07:00",
             "closes": "21:00"
           },
@@ -98,12 +170,54 @@
             "@type": "OfferCatalog",
             "name": "Construction Materials & Lorry Delivery",
             "itemListElement": [
-              { "@type": "Offer", "itemOffered": { "@type": "Product", "name": "River Sand", "url": "https://jlsandsuppliers.com/products/river-sand" } },
-              { "@type": "Offer", "itemOffered": { "@type": "Product", "name": "M Sand / Robo Sand", "url": "https://jlsandsuppliers.com/products/m-sand" } },
-              { "@type": "Offer", "itemOffered": { "@type": "Product", "name": "Aggregates / Jelly (10mm, 20mm, 40mm)", "url": "https://jlsandsuppliers.com/products/aggregates" } },
-              { "@type": "Offer", "itemOffered": { "@type": "Product", "name": "Karimnagar Red Bricks", "url": "https://jlsandsuppliers.com/products/red-bricks" } },
-              { "@type": "Offer", "itemOffered": { "@type": "Product", "name": "Kankara", "url": "https://jlsandsuppliers.com/products/kankara" } },
-              { "@type": "Offer", "itemOffered": { "@type": "Product", "name": "Crusher Dust", "url": "https://jlsandsuppliers.com/products/crusher-dust" } }
+              {
+                "@type": "Offer",
+                "itemOffered": {
+                  "@type": "Product",
+                  "name": "River Sand",
+                  "url": "https://jlsandsuppliers.com/products/river-sand"
+                }
+              },
+              {
+                "@type": "Offer",
+                "itemOffered": {
+                  "@type": "Product",
+                  "name": "M Sand / Robo Sand",
+                  "url": "https://jlsandsuppliers.com/products/m-sand"
+                }
+              },
+              {
+                "@type": "Offer",
+                "itemOffered": {
+                  "@type": "Product",
+                  "name": "Aggregates / Jelly (10mm, 20mm, 40mm)",
+                  "url": "https://jlsandsuppliers.com/products/aggregates"
+                }
+              },
+              {
+                "@type": "Offer",
+                "itemOffered": {
+                  "@type": "Product",
+                  "name": "Karimnagar Red Bricks",
+                  "url": "https://jlsandsuppliers.com/products/red-bricks"
+                }
+              },
+              {
+                "@type": "Offer",
+                "itemOffered": {
+                  "@type": "Product",
+                  "name": "Kankara",
+                  "url": "https://jlsandsuppliers.com/products/kankara"
+                }
+              },
+              {
+                "@type": "Offer",
+                "itemOffered": {
+                  "@type": "Product",
+                  "name": "Crusher Dust",
+                  "url": "https://jlsandsuppliers.com/products/crusher-dust"
+                }
+              }
             ]
           }
         },
@@ -113,38 +227,26 @@
           "url": "https://jlsandsuppliers.com/",
           "name": "JL Sand Suppliers Hyderabad",
           "inLanguage": "en-IN",
-          "publisher": { "@id": "https://jlsandsuppliers.com/#business" }
+          "publisher": {
+            "@id": "https://jlsandsuppliers.com/#business"
+          }
         }
       ]
     }
     </script>
   </head>
+
   <body class="bg-jl-black">
-    <style>/* paint the brand background before CSS arrives */ html,body{background:#050a35;margin:0}</style>
-    <noscript>JL Sand Suppliers, Hyderabad. Call +91 76749 34373 or WhatsApp https://wa.me/917674934373</noscript>
+
+    <noscript>
+      JL Sand Suppliers, Hyderabad.
+      Call +91 76749 34373 or WhatsApp
+      https://wa.me/917674934373
+    </noscript>
+
     <div id="root"></div>
-    <script>
-      /* Home page only: paint the first hero photograph straight from the HTML (app shell), so it shows
-         before the JavaScript bundle runs. It sits underneath the app; the live hero (same photo, same
-         position) covers it and then removes it. */
-      (function () {
-        var p = location.pathname, h = location.hash;
-        if (!(p === '/' || /\/index\.html$/.test(p)) || !(!h || h === '#' || h === '#/')) return;
-        var shell = document.createElement('div');
-        shell.id = 'hero-shell';
-        shell.setAttribute('aria-hidden', 'true');
-        shell.innerHTML =
-          '<section class="hero-cine relative isolate overflow-hidden bg-[#050a35]">' +
-          '<div class="hero-immersive relative flex items-center overflow-hidden">' +
-          '<div class="hs-media" aria-hidden="true"><div class="hs-depth"><div class="hs-slide is-active">' +
-          '<img class="hs-img kb-in" alt="" width="1920" height="1280" fetchpriority="high" decoding="sync" sizes="100vw" ' +
-          'srcset="/assets/images/hero-quarry-640.webp 640w, /assets/images/hero-quarry-1280.webp 1280w, /assets/images/hero-quarry.webp 1920w" ' +
-          'src="/assets/images/hero-quarry.webp"></div></div></div>' +
-          '<div class="hero-shade pointer-events-none absolute inset-0 z-[3]"></div></div></section>';
-        var root = document.getElementById('root');
-        root.parentNode.insertBefore(shell, root);
-      })();
-    </script>
+
     <script type="module" src="/src/main.jsx"></script>
+
   </body>
 </html>
