@@ -288,7 +288,7 @@ export default function Home() {
                         ))}
                       </div>
                       <span className="mt-4 inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-jl-yellow">
-                        Inspect grades &amp; 3D <ArrowRight size={14} className="transition group-hover:translate-x-1" />
+                        Explore Material Specifications <ArrowRight size={14} className="transition group-hover:translate-x-1" />
                       </span>
                     </div>
                   </Link>
@@ -302,11 +302,11 @@ export default function Home() {
       {/* Interactive 3D Fleet & Hydraulic Showcase */}
       <section className="relative overflow-hidden border-y border-white/10 bg-[#04082a] py-24">
         <div className="mx-auto max-w-7xl px-5">
-          <Heading
-            eyebrow="Interactive 3D Garage"
-            title="Inspect our lorries & loads in 3D"
-            sub="Rotate the 3D vehicles, switch between River Sand, M Sand and 20mm Aggregates, and test the hydraulic tipping mechanism."
-          />
+         <Heading
+  eyebrow="Our Fleet & Materials"
+  title="RELIABLE TRANSPORTATION & MATERIAL SUPPLY"
+  sub="Explore our fleet of heavy-duty lorries, compare construction materials, and discover our efficient loading and unloading capabilities."
+/>
           <Poster3D height="h-[460px]">
             <FleetShowcase3D />
           </Poster3D>
@@ -323,8 +323,12 @@ export default function Home() {
       {/* 3D Ring Gallery */}
       <section className="relative overflow-hidden bg-[#071b38] py-24">
         <ScrollScene variant="depth" className="mx-auto max-w-7xl px-5">
-          <Heading center eyebrow="On site & at the quarry" title="Materials in motion" sub="Drag the 3D ring or use the arrows to spin it. Tap a photo to inspect it full screen." />
-          <CineGallery items={gallery} />
+<Heading
+  center
+  eyebrow="On Site & At The Quarry"
+  title="Our Operations in Action"
+  sub="Explore our material sourcing, quarry operations, transportation fleet and construction site deliveries."
+/>          <CineGallery items={gallery} />
         </ScrollScene>
       </section>
 

@@ -88,7 +88,7 @@ export default function FleetShowcase3D({ compact = false }) {
         {/* HUD Badges */}
         <div className="pointer-events-none absolute inset-x-3 top-3 flex flex-wrap items-center justify-between gap-2">
           <span className="inline-flex items-center gap-1.5 rounded-full border border-jl-yellow/40 bg-[#050a35]/85 px-3 py-1 text-[10px] font-bold uppercase tracking-[0.2em] text-jl-yellow">
-            <RotateCw size={12} /> Interactive 3D · Drag to Rotate
+            <RotateCw size={12} /> 	Explore Vehicle · Drag to Rotate
           </span>
           <div className="pointer-events-auto flex items-center gap-2">
             <button
@@ -96,14 +96,14 @@ export default function FleetShowcase3D({ compact = false }) {
               onClick={() => setTipping((t) => !t)}
               className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-[10px] font-bold uppercase tracking-wider transition ${tipping ? 'border-jl-yellow bg-jl-yellow text-[#050a35]' : 'border-white/20 bg-[#050a35]/85 text-white hover:border-jl-yellow'}`}
             >
-              <ArrowUpFromLine size={12} /> {tipping ? 'Lower Bed' : 'Hydraulic Tip'}
+              <ArrowUpFromLine size={12} /> {tipping ? 'Lower Bed' : 'Hydraulic Unloading'}
             </button>
             <button
               type="button"
               onClick={() => setAutoSpin((a) => !a)}
               className="rounded-full border border-white/20 bg-[#050a35]/85 px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-white/85 transition hover:border-jl-yellow hover:text-jl-yellow"
             >
-              {autoSpin ? 'Pause Spin' : 'Auto Spin'}
+              {autoSpin ? 'Pause Rotation' : 'Auto Spin'}
             </button>
           </div>
         </div>
@@ -112,7 +112,7 @@ export default function FleetShowcase3D({ compact = false }) {
           <span className="rounded-md bg-black/50 px-2.5 py-1 font-semibold">
             {currentVehicle.name} · <span className="text-jl-yellow">{currentLoad.label}</span>
           </span>
-          <span className="hidden rounded-md bg-black/50 px-2.5 py-1 text-white/60 sm:inline">Illustrative 3D model</span>
+          <span className="hidden rounded-md bg-black/50 px-2.5 py-1 text-white/60 sm:inline">Vehicle Preview</span>
         </div>
       </div>
 
@@ -120,7 +120,7 @@ export default function FleetShowcase3D({ compact = false }) {
       <div className="flex flex-col justify-between gap-5 py-1">
         <div>
           <p className="flex items-center gap-2 text-xs font-bold uppercase tracking-[0.25em] text-jl-yellow">
-            <Truck size={14} /> 3D Fleet &amp; Load Explorer
+            <Truck size={14} /> Fleet & Material Showcase
           </p>
           <h3 className="mt-2 font-display text-2xl uppercase text-white sm:text-3xl">{currentVehicle.name}</h3>
           <p className="mt-2 text-sm text-jl-ivory/75">{currentVehicle.desc}</p>
