@@ -78,7 +78,7 @@ export default function FleetShowcase3D({ compact = false }) {
   return (
     <div className="grid gap-6 overflow-hidden rounded-2xl border border-jl-yellow/25 bg-gradient-to-br from-[#2d2519] via-[#211c13] to-[#17130d] p-4 shadow-[0_30px_70px_-20px_rgba(0,0,0,0.85)] sm:p-6 lg:grid-cols-[1.25fr_0.95fr]">
       {/* 3D WebGL Stage */}
-      <div className={`relative overflow-hidden rounded-xl border border-white/10 bg-[radial-gradient(circle_at_50%_40%,#17266e_0%,#050a35_72%)] ${compact ? 'h-[340px] sm:h-[400px]' : 'h-[360px] sm:h-[460px]'}`}>
+      <div className={`relative overflow-hidden rounded-xl border border-white/10 bg-[radial-gradient(circle_at_50%_40%,#FFFFFF_0%,#E5D5B8_72%)] ${compact ? 'h-[340px] sm:h-[400px]' : 'h-[360px] sm:h-[460px]'}`}>
         <Stage camera={{ position: [9.2, 4.6, 10.5], fov: 36 }} fog={false}>
           <InteractiveRig vehicleId={vehicleId} loadSlug={loadSlug} tipping={tipping} autoSpin={autoSpin} />
           <ContactShadows frames={1} resolution={256} position={[0, 0.01, 0]} opacity={0.55} scale={16} blur={2} />

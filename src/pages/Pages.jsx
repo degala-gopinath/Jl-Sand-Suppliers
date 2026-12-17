@@ -174,7 +174,7 @@ export function LorryDelivery() {
               <Tilt className="h-full rounded-2xl">
                 <article className="card-cine flex h-full flex-col overflow-hidden rounded-2xl border border-jl-primary/20 bg-white">
                   <div className="group relative h-64 overflow-hidden">
-                    <img {...imgProps('sand-lorry.webp', '(min-width: 1024px) 400px, 100vw')} alt={`${f.name} — reference lorry photograph`} width="640" height="427" className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" loading="lazy" decoding="async" />
+                    <img {...imgProps(`fleet/${f.id}.webp`, '(min-width: 1024px) 400px, 100vw')} alt={`${f.name} — reference lorry photograph`} width="640" height="427" className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" loading="lazy" decoding="async" />
                     <span className="absolute bottom-2 left-2 rounded-md bg-black/75 px-2.5 py-1 text-xs text-white">Reference vehicle · class to be confirmed</span>
                   </div>
                   <div className="flex flex-1 flex-col p-6">

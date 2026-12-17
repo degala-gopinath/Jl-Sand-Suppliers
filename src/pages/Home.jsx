@@ -204,6 +204,7 @@ export default function Home() {
       <HeroSlider />
       <DrivingExperience />
 
+<<<<<<< HEAD
       {/* Partner Section */}
       <section className="relative isolate overflow-hidden bg-jl-char py-20">
         <Backdrop />
@@ -233,6 +234,8 @@ export default function Home() {
         </ScrollScene>
       </section>
 
+=======
+>>>>>>> 5b3dd70 (Update white gold theme, fleet images, carousel and remove intro animation)
       <div className="marquee py-0" aria-hidden="true"><div className="marquee__track">{[...marqueeWords, ...marqueeWords].map((w, i) => <span key={i}>{w} <span className="mx-4">◆</span></span>)}</div></div>
       <div className="marquee marquee--rev py-0" aria-hidden="true"><div className="marquee__track">{[...marqueeWords, ...marqueeWords].reverse().map((w, i) => <span key={i}>{w} <span className="mx-4">◆</span></span>)}</div></div>
 

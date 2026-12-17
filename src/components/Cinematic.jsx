@@ -113,134 +113,36 @@ export function ScrollRoad({ steps, dark = false }) {
 /* ───────── Lag-free 3D rotating ring gallery (positions cards once on resize, rotates ONLY parent ring in rAF) ───────── */
 export function CineGallery({ items }) {
   const [open, setOpen] = useState(-1)
-  const [front, setFront] = useState(0)
-  const reduced = useReducedMotion()
-  const ring = useRef()
-  const stage = useRef()
-  const st = useRef({ rot: 0, target: null, vel: 0, drag: null, hover: false, r: 520, front: 0, lastMoved: 0 })
+  const [paused, setPaused] = useState(false)
   const N = items.length
-  const step = 360 / N
-
-  useLayoutEffect(() => {
-    const s = st.current
-    const layoutCards = () => {
-      if (!stage.current || !ring.current) return
-      const w = Math.min(340, Math.max(210, stage.current.clientWidth * 0.29))
-      stage.current.style.setProperty('--cw', `${w}px`)
-      s.r = Math.round((w / 2) / Math.tan(Math.PI / N) + 32)
-      ring.current.style.transform = `translate3d(0,0,${-s.r}px) rotateY(${s.rot}deg)`
-      for (const el of ring.current.children) {
-        el.style.transform = `rotateY(${el.dataset.i * step}deg) translateZ(${s.r}px)`
-      }
-    }
-    layoutCards()
-    const ro = new ResizeObserver(layoutCards)
-    ro.observe(stage.current)
-
-    let raf = 0
-    let last = performance.now()
-    let visible = true
-    const io = new IntersectionObserver(([e]) => { visible = e.isIntersecting }, { rootMargin: '80px' })
-    io.observe(stage.current)
-
-    const tick = (now) => {
-      const dt = Math.min(48, now - last)
-      last = now
-      if (visible && open < 0 && ring.current) {
-        let moved = false
-        if (s.target != null) {
-          s.rot += (s.target - s.rot) * 0.14
-          moved = true
-          if (Math.abs(s.target - s.rot) < 0.05) { s.rot = s.target; s.target = null }
-        } else if (!s.drag) {
-          if (Math.abs(s.vel) > 0.01) {
-            s.rot += s.vel
-            s.vel *= 0.92
-            moved = true
-          } else if (!s.hover && !reduced) {
-            s.rot -= dt * 0.0075
-            moved = true
-          }
-        } else {
-          moved = true
-        }
-
-        if (moved) {
-          ring.current.style.transform = `translate3d(0,0,${-s.r}px) rotateY(${s.rot}deg)`
-          const f = ((Math.round(-s.rot / step) % N) + N) % N
-          if (f !== s.front) { s.front = f; setFront(f) }
-        }
-      }
-      raf = requestAnimationFrame(tick)
-    }
-    raf = requestAnimationFrame(tick)
-    return () => { cancelAnimationFrame(raf); io.disconnect(); ro.disconnect() }
-  }, [N, step, reduced, open])
-
-  const go = (d) => { const s = st.current; s.target = Math.round((s.target ?? s.rot) / step) * step - d * step }
-
   useEffect(() => {
     if (open < 0) return
     const key = (e) => {
       if (e.key === 'Escape') setOpen(-1)
-      if (e.key === 'ArrowRight') setOpen((i) => (i + 1) % N)
-      if (e.key === 'ArrowLeft') setOpen((i) => (i + N - 1) % N)
+      if (e.key === 'ArrowRight') setOpen(i => (i + 1) % N)
+      if (e.key === 'ArrowLeft') setOpen(i => (i + N - 1) % N)
     }
     window.addEventListener('keydown', key)
     return () => window.removeEventListener('keydown', key)
   }, [open, N])
-
-  const down = (e) => { const s = st.current; s.lastMoved = 0; s.drag = { x: e.clientX, rot: s.rot, moved: 0 }; s.target = null }
-  const move = (e) => {
-    const s = st.current
-    if (!s.drag) return
-    const dx = e.clientX - s.drag.x
-    s.drag.moved = Math.max(s.drag.moved, Math.abs(dx))
-    const nr = s.drag.rot + dx * 0.24
-    s.vel = nr - s.rot
-    s.rot = nr
-  }
-  const up = () => {
-    const s = st.current
-    if (!s.drag) return
-    const moved = s.drag.moved
-    s.lastMoved = moved
-    s.drag = null
-    if (moved > 6) s.target = Math.round((s.rot + s.vel * 7) / step) * step
-  }
-
   return (
     <>
-      <div
-        ref={stage}
-        className="ring-stage"
-        onPointerEnter={() => { st.current.hover = true }}
-        onPointerLeave={() => { st.current.hover = false; up() }}
-        onPointerDown={down}
-        onPointerMove={move}
-        onPointerUp={up}
-      >
-        <div ref={ring} className="ring">
-          {items.map((it, i) => (
-            <button
-              type="button"
-              key={it.src}
-              data-i={i}
-              className={`ring-card ${i === front ? 'is-front' : ''}`}
-              onClick={() => { if (st.current.lastMoved > 6) { st.current.lastMoved = 0; return } setOpen(i) }}
-              aria-label={`Open photo: ${it.title}`}
-              tabIndex={i === front ? 0 : -1}
-              aria-hidden={i === front ? undefined : true}
-            >
-              <img src={imgSmall(it.src)} alt="" width="640" height="427" loading="lazy" decoding="async" draggable="false" />
-              <span className="ring-card__shade" />
-              <span className="ring-card__cap"><small>{String(i + 1).padStart(2, '0')}</small><strong>{it.title}</strong></span>
-              <span className="ring-card__zoom"><Expand size={15} /></span>
-            </button>
+      <div className="operations-carousel" aria-label="Operations photo carousel">
+        <div className={`operations-track ${paused || open >= 0 ? 'is-paused' : ''}`}>
+          {[0, 1].map(copy => (
+            <div className="operations-group" key={copy} aria-hidden={copy === 1 ? true : undefined}>
+              {items.map((it, i) => (
+                <button key={it.src} type="button" tabIndex={copy ? -1 : 0}
+                  className="operations-card" onClick={() => setOpen(i)} aria-label={`Open photo: ${it.title}`}>
+                  <img src={imgSmall(it.src)} alt={it.title} loading="lazy" decoding="async" draggable="false" />
+                  <span>{it.title}</span>
+                </button>
+              ))}
+            </div>
           ))}
         </div>
-        <div className="ring-floor" aria-hidden />
       </div>
+<<<<<<< HEAD
 
       <div className="mt-6 flex flex-wrap items-center justify-center gap-4">
         <button type="button" onClick={() => go(-1)} className="btn3d btn3d--dark btn3d--round grid h-12 w-12 place-items-center" aria-label="Previous photo">
@@ -252,9 +154,13 @@ export function CineGallery({ items }) {
         </div>
         <button type="button" onClick={() => go(1)} className="btn3d btn3d--dark btn3d--round grid h-12 w-12 place-items-center" aria-label="Next photo">
           <span className="btn-label"><ChevronRight size={20} /></span>
+=======
+      <div className="mt-5 text-center">
+        <button type="button" className="btn3d btn3d--ivory px-5 py-2" onClick={() => setPaused(p => !p)}>
+          <span className="btn-label">{paused ? 'Play slideshow' : 'Pause slideshow'}</span>
+>>>>>>> 5b3dd70 (Update white gold theme, fleet images, carousel and remove intro animation)
         </button>
       </div>
-
       <AnimatePresence>
         {open >= 0 && (
           <motion.div className="lightbox" role="dialog" aria-modal="true" aria-label={items[open].title} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={() => setOpen(-1)}>
@@ -262,9 +168,9 @@ export function CineGallery({ items }) {
               <motion.figure
                 key={open}
                 onClick={(e) => e.stopPropagation()}
-                initial={{ rotateY: -25, opacity: 0, scale: 0.9 }}
-                animate={{ rotateY: 0, opacity: 1, scale: 1 }}
-                exit={{ rotateY: 25, opacity: 0, scale: 0.9 }}
+                initial={{ opacity: 0, scale: 0.98 }}
+                animate={{ opacity: 1, scale: 1 }}
+                exit={{ opacity: 0, scale: 0.98 }}
                 transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
                 style={{ transformPerspective: 1200 }}
               >
