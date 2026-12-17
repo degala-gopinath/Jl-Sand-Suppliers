@@ -1,9 +1,9 @@
+
 import { Suspense, useLayoutEffect, useRef } from 'react'
 import { BrowserRouter, HashRouter, Routes, Route, useLocation } from 'react-router-dom'
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
 import { Header, Footer, FloatingActions } from './components/Layout'
 import { ScrollProgress, useGlobalRipple } from './components/Cinematic'
-import Intro from './components/Intro'
 import { pageVariants } from './lib/pageTransitions'
 import { useSmoothScroll, scrollToTop } from './lib/smooth'
 
@@ -60,8 +60,6 @@ function Shell() {
 
   return (
     <>
-      <Intro />
-
       <ScrollProgress />
 
       <Header />
