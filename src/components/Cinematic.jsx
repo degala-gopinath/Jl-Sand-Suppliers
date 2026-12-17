@@ -142,23 +142,9 @@ export function CineGallery({ items }) {
           ))}
         </div>
       </div>
-<<<<<<< HEAD
-
-      <div className="mt-6 flex flex-wrap items-center justify-center gap-4">
-        <button type="button" onClick={() => go(-1)} className="btn3d btn3d--dark btn3d--round grid h-12 w-12 place-items-center" aria-label="Previous photo">
-          <span className="btn-label"><ChevronLeft size={20} /></span>
-        </button>
-        <div className="min-w-[12rem] text-center" aria-live="polite">
-          <p className="text-[11px] font-bold uppercase tracking-[.3em] text-jl-yellow">{String(front + 1).padStart(2, '0')} / {String(N).padStart(2, '0')}</p>
-          <p className="font-display text-xl uppercase text-jl-secondary">{items[front].title}</p>
-        </div>
-        <button type="button" onClick={() => go(1)} className="btn3d btn3d--dark btn3d--round grid h-12 w-12 place-items-center" aria-label="Next photo">
-          <span className="btn-label"><ChevronRight size={20} /></span>
-=======
       <div className="mt-5 text-center">
         <button type="button" className="btn3d btn3d--ivory px-5 py-2" onClick={() => setPaused(p => !p)}>
           <span className="btn-label">{paused ? 'Play slideshow' : 'Pause slideshow'}</span>
->>>>>>> 5b3dd70 (Update white gold theme, fleet images, carousel and remove intro animation)
         </button>
       </div>
       <AnimatePresence>

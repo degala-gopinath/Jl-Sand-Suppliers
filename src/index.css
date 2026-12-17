@@ -1033,8 +1033,6 @@ h1, h2, h3 { text-wrap: balance; }
 .page-hero h1 { filter: none !important; color: #1F1A12; }
 .page-hero h1 .gold-text > span, .page-hero h1 span { text-shadow: none; }
 @media (max-width: 767px) { .ph-shade { background: linear-gradient(180deg, rgba(255,253,248,.8), rgba(255,253,248,.92) 55%, #fff); } }
-<<<<<<< HEAD
-=======
 
 /* Operations: continuous horizontal photo carousel */
 .operations-carousel { overflow: hidden; width: 100%; }
@@ -1050,4 +1048,3 @@ h1, h2, h3 { text-wrap: balance; }
   .operations-track { animation: none; }
   .operations-group[aria-hidden="true"] { display: none; }
 }
->>>>>>> 5b3dd70 (Update white gold theme, fleet images, carousel and remove intro animation)

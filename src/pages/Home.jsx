@@ -204,38 +204,6 @@ export default function Home() {
       <HeroSlider />
       <DrivingExperience />
 
-<<<<<<< HEAD
-      {/* Partner Section */}
-      <section className="relative isolate overflow-hidden bg-jl-char py-20">
-        <Backdrop />
-        <ScrollScene variant="swing" className="mx-auto grid max-w-7xl items-center gap-10 px-5 md:grid-cols-2">
-          <Reveal variant="door">
-            <Tilt>
-              <Parallax src="/assets/images/construction-supply.webp" alt="JL construction supply partner promotional banner" className="mx-auto aspect-[4/5] w-full max-w-md rounded-2xl border border-jl-yellow/35 shadow-2xl" />
-            </Tilt>
-          </Reveal>
-          <Reveal variant="skew">
-            <p className="font-lux text-sm font-bold uppercase tracking-[0.25em] text-[#A87817]">Your trusted construction supply partner</p>
-            <h2 className="mt-4 font-display text-3xl text-jl-secondary sm:text-4xl">Quality materials for projects that build communities.</h2>
-            <p className="mt-5 text-base leading-relaxed text-jl-ivory/80">
-              Whether you are pouring a residential slab, plastering an apartment tower, or laying a commercial foundation, we match grade-specific quarry materials with the right lorry for your site access.
-            </p>
-            <div className="mt-6 flex flex-wrap items-center gap-6">
-              <Reveal variant="coin" delay={0.15}>
-                <img src="/assets/images/trust-badge.webp" alt="JL Construction Supplies — 25+ years of trust" width="480" height="480" className="badge-spin w-40 rounded-lg sm:w-44" loading="lazy" decoding="async" />
-              </Reveal>
-              <div className="space-y-2 text-sm text-jl-ivory/80">
-                <p className="font-bold text-jl-secondary">7 AM – 9 PM · All 7 Days</p>
-                <p>Hyderabad · Secunderabad · Cyberabad</p>
-                <div className="pt-2"><Btn to="/contact" magnetic>Request a quote</Btn></div>
-              </div>
-            </div>
-          </Reveal>
-        </ScrollScene>
-      </section>
-
-=======
->>>>>>> 5b3dd70 (Update white gold theme, fleet images, carousel and remove intro animation)
       <div className="marquee py-0" aria-hidden="true"><div className="marquee__track">{[...marqueeWords, ...marqueeWords].map((w, i) => <span key={i}>{w} <span className="mx-4">◆</span></span>)}</div></div>
       <div className="marquee marquee--rev py-0" aria-hidden="true"><div className="marquee__track">{[...marqueeWords, ...marqueeWords].reverse().map((w, i) => <span key={i}>{w} <span className="mx-4">◆</span></span>)}</div></div>
 

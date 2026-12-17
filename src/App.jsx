@@ -1,4 +1,3 @@
-
 import { Suspense, useLayoutEffect, useRef } from 'react'
 import { BrowserRouter, HashRouter, Routes, Route, useLocation } from 'react-router-dom'
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
@@ -60,6 +59,7 @@ function Shell() {
 
   return (
     <>
+
       <ScrollProgress />
 
       <Header />
