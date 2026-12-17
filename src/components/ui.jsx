@@ -50,7 +50,7 @@ export function Reveal({ children, delay = 0, className = '', as = 'div', varian
 
 export function Eyebrow({ children, dark }) {
   return (
-    <p className={`mb-3 flex items-center gap-3 text-xs font-bold uppercase tracking-[0.25em] ${dark ? 'text-jl-char' : 'text-jl-yellow'}`}>
+    <p className={`mb-3 flex items-center gap-3 font-lux text-xs font-bold uppercase tracking-[0.28em] ${dark ? 'text-jl-accent' : 'text-[#A87817]'}`}>
       <span className="h-[2px] w-8 bg-jl-yellow" />{children}
     </p>
   )

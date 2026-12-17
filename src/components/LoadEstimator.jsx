@@ -40,10 +40,10 @@ export function LoadEstimator() {
   ].filter(Boolean).join('\n')
 
   const selectClass =
-    "mt-1.5 w-full rounded-lg border border-white/15 bg-[#050a35]/80 px-3.5 py-2.5 text-sm font-medium text-white focus:border-jl-yellow focus:outline-none"
+    "mt-1.5 w-full rounded-lg border border-jl-primary/35 bg-white px-3.5 py-2.5 text-sm font-medium text-jl-secondary focus:border-jl-yellow focus:outline-none"
 
   return (
-    <div className="tilt-card relative overflow-hidden rounded-2xl border border-jl-yellow/30 bg-gradient-to-br from-[#0b1648] via-[#060d38] to-[#030720] p-6 shadow-[0_24px_60px_-20px_rgba(0,0,0,0.85)] sm:p-8">
+    <div className="tilt-card relative overflow-hidden rounded-2xl border border-jl-yellow/30 bg-gradient-to-br from-white via-[#FFFDF8] to-[#F7EEDB] p-6 shadow-[0_30px_60px_-30px_rgba(120,90,20,0.55)] sm:p-8">
 
       <div
         className="pointer-events-none absolute -right-24 -top-24 h-64 w-64 rounded-full bg-jl-yellow/10 blur-3xl"
@@ -54,16 +54,16 @@ export function LoadEstimator() {
 
         <div>
 
-          <p className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.25em] text-jl-yellow">
+          <p className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.25em] text-[#8A6418]">
             <Calculator size={14} />
             Instant Rate Estimator
           </p>
 
-          <h2 className="mt-2 font-display text-2xl uppercase text-white sm:text-3xl">
+          <h2 className="mt-2 font-display text-2xl text-jl-secondary sm:text-3xl">
             Configure your load &amp; get today’s price
           </h2>
 
-          <p className="mt-2 text-sm text-jl-ivory/75">
+          <p className="mt-2 text-sm text-jl-secondary/75">
             Select your material, grade, vehicle class and Hyderabad delivery zone to prepare a pre-filled WhatsApp rate request.
           </p>
 
@@ -72,7 +72,7 @@ export function LoadEstimator() {
             {/* Material */}
             <label className="block">
 
-              <span className="text-[11px] font-bold uppercase tracking-wider text-jl-sand">
+              <span className="text-[11px] font-bold uppercase tracking-wider text-[#8A6418]">
                 Material
               </span>
 
@@ -94,7 +94,7 @@ export function LoadEstimator() {
             {/* Grade / Size */}
             <label className="block">
 
-              <span className="text-[11px] font-bold uppercase tracking-wider text-jl-sand">
+              <span className="text-[11px] font-bold uppercase tracking-wider text-[#8A6418]">
                 Grade / Size
               </span>
 
@@ -116,7 +116,7 @@ export function LoadEstimator() {
             {/* Lorry Class */}
             <label className="block">
 
-              <span className="text-[11px] font-bold uppercase tracking-wider text-jl-sand">
+              <span className="text-[11px] font-bold uppercase tracking-wider text-[#8A6418]">
                 Lorry Class
               </span>
 
@@ -138,7 +138,7 @@ export function LoadEstimator() {
             {/* Delivery Area */}
             <label className="block">
 
-              <span className="text-[11px] font-bold uppercase tracking-wider text-jl-sand">
+              <span className="text-[11px] font-bold uppercase tracking-wider text-[#8A6418]">
                 Delivery Area
               </span>
 
@@ -165,7 +165,7 @@ export function LoadEstimator() {
             {/* Number of Lorries */}
             <label className="block sm:col-span-2">
 
-              <span className="text-[11px] font-bold uppercase tracking-wider text-jl-sand">
+              <span className="text-[11px] font-bold uppercase tracking-wider text-[#8A6418]">
                 Number of Lorries Required
               </span>
 
@@ -185,7 +185,7 @@ export function LoadEstimator() {
                 ))}
               </select>
 
-              <p className="mt-2 text-xs text-jl-ivory/65">
+              <p className="mt-2 text-xs text-jl-secondary/65">
                 Select how many full lorries of material you need for your site.
               </p>
 
@@ -195,17 +195,17 @@ export function LoadEstimator() {
         </div>
 
         {/* Live Summary Card */}
-        <div className="rounded-xl border border-white/10 bg-black/35 p-5 sm:p-6">
+        <div className="rounded-xl border border-jl-primary/30 bg-white p-5 shadow-[0_18px_40px_-28px_rgba(120,90,20,0.6)] sm:p-6">
 
-          <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-jl-yellow">
+          <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#8A6418]">
             Prepared Enquiry
           </p>
 
-          <ul className="mt-4 space-y-2.5 text-sm text-jl-ivory/90">
+          <ul className="mt-4 space-y-2.5 text-sm text-jl-secondary/90">
 
-            <li className="flex items-center justify-between border-b border-white/10 pb-2">
+            <li className="flex items-center justify-between border-b border-jl-primary/15 pb-2">
 
-              <span className="text-white/55">
+              <span className="text-jl-secondary/60">
                 Material
               </span>
 
@@ -213,9 +213,9 @@ export function LoadEstimator() {
 
             </li>
 
-            <li className="flex items-center justify-between border-b border-white/10 pb-2">
+            <li className="flex items-center justify-between border-b border-jl-primary/15 pb-2">
 
-              <span className="text-white/55">
+              <span className="text-jl-secondary/60">
                 Grade
               </span>
 
@@ -225,9 +225,9 @@ export function LoadEstimator() {
 
             </li>
 
-            <li className="flex items-center justify-between border-b border-white/10 pb-2">
+            <li className="flex items-center justify-between border-b border-jl-primary/15 pb-2">
 
-              <span className="text-white/55">
+              <span className="text-jl-secondary/60">
                 Vehicle
               </span>
 
@@ -235,13 +235,13 @@ export function LoadEstimator() {
 
             </li>
 
-            <li className="flex items-center justify-between border-b border-white/10 pb-2">
+            <li className="flex items-center justify-between border-b border-jl-primary/15 pb-2">
 
-              <span className="text-white/55">
+              <span className="text-jl-secondary/60">
                 Quantity Required
               </span>
 
-              <strong className="text-jl-yellow">
+              <strong className="text-[#8A6418]">
                 {quantityText}
               </strong>
 
@@ -249,11 +249,11 @@ export function LoadEstimator() {
 
             <li className="flex items-center justify-between pb-1">
 
-              <span className="text-white/55">
+              <span className="text-jl-secondary/60">
                 Area
               </span>
 
-              <strong className="text-jl-yellow">
+              <strong className="text-[#8A6418]">
                 {area}
               </strong>
 
@@ -261,11 +261,11 @@ export function LoadEstimator() {
 
           </ul>
 
-          <p className="mt-4 flex items-center gap-1.5 text-xs text-jl-ivory/65">
+          <p className="mt-4 flex items-center gap-1.5 text-xs text-jl-secondary/65">
 
             <CheckCircle2
               size={14}
-              className="shrink-0 text-jl-yellow"
+              className="shrink-0 text-[#8A6418]"
             />
 
             Rate &amp; dispatch slot confirmed directly by call or WhatsApp.

@@ -52,7 +52,7 @@ export const M = {
   rubber: () => once('rubber', () => new THREE.MeshStandardMaterial({ color: '#141414', metalness: 0, roughness: 0.92 })),
   rim: () => once('rim', () => new THREE.MeshStandardMaterial({ color: '#d79d00', metalness: 0.5, roughness: 0.4 })),
   rimGrey: () => once('rimGrey', () => new THREE.MeshStandardMaterial({ color: '#8a8f94', metalness: 0.8, roughness: 0.35 })),
-  glass: () => once('glass', () => new THREE.MeshStandardMaterial({ color: '#1b2630', metalness: 0.9, roughness: 0.05, transparent: true, opacity: 0.88 })),
+  glass: () => once('glass', () => new THREE.MeshStandardMaterial({ color: '#2b2418', metalness: 0.9, roughness: 0.05, transparent: true, opacity: 0.88 })),
   light: () => once('light', () => new THREE.MeshStandardMaterial({ color: '#fff7e0', emissive: '#fff1c4', emissiveIntensity: 2.2 })),
   amber: () => once('amber', () => new THREE.MeshStandardMaterial({ color: '#ff9a1a', emissive: '#ff8800', emissiveIntensity: 1.2 })),
   red: () => once('redl', () => new THREE.MeshStandardMaterial({ color: '#b31212', emissive: '#7a0000', emissiveIntensity: 0.8 })),

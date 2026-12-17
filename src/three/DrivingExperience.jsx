@@ -48,7 +48,7 @@ export default function DrivingExperience() {
 
   if (reduced) {
     return (
-      <section aria-label="Construction material delivery photographs" className="bg-[#071b38] px-5 py-16 text-white">
+      <section aria-label="Construction material delivery photographs" className="bg-[#FBF7EF] px-5 py-16 text-jl-secondary">
         <h2 className="mx-auto max-w-7xl font-display text-3xl uppercase">From quarry to your site</h2>
         <div className="mx-auto mt-6 grid max-w-7xl gap-4 sm:grid-cols-2 lg:grid-cols-5">
           {scenes.map((s) => (
@@ -63,12 +63,12 @@ export default function DrivingExperience() {
   }
 
   return (
-    <section ref={section} aria-label="Construction material delivery photographs" style={{ height: `${N * 50}vh` }} className="relative bg-[#050a35]">
+    <section ref={section} aria-label="Construction material delivery photographs" style={{ height: `${N * 50}vh` }} className="relative bg-[#FBF7EF]">
       <div className="sticky top-0 flex h-screen flex-col overflow-hidden">
         <div className="drive-bg" aria-hidden />
         <div className="relative z-10 mx-auto grid w-full max-w-7xl flex-1 items-center gap-8 px-5 pt-20 lg:grid-cols-[.8fr_1.2fr]">
-          <div className="relative z-20 text-white">
-            <p className="text-sm font-bold uppercase tracking-widest text-jl-yellow">Construction material delivery</p>
+          <div className="relative z-20 text-jl-secondary">
+            <p className="font-lux text-sm font-bold uppercase tracking-[0.25em] text-[#A87817]">Construction material delivery</p>
             <h2 className="mt-2 font-display text-3xl uppercase sm:text-5xl">From quarry to your site</h2>
             <ol className="mt-7 space-y-2.5">
               {scenes.map((s, i) => (

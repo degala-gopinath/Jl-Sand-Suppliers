@@ -70,24 +70,24 @@ export function MaterialViewer({ slug, height = 'h-72' }) {
           )}
           <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, -0.01, 0]} receiveShadow>
             <circleGeometry args={[3.4, 48]} />
-            <meshStandardMaterial color="#182348" roughness={0.85} metalness={0.2} />
+            <meshStandardMaterial color="#372e1f" roughness={0.85} metalness={0.2} />
           </mesh>
           <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0, 0]}>
             <ringGeometry args={[3.35, 3.45, 48]} />
-            <meshBasicMaterial color="#F5C542" transparent opacity={0.45} />
+            <meshBasicMaterial color="#E5BE65" transparent opacity={0.45} />
           </mesh>
         </Turntable>
         <ContactShadows frames={1} resolution={256} position={[0, 0.005, 0]} opacity={0.45} scale={9} blur={2} />
         <OrbitControls enablePan={false} enableZoom={false} target={[0, 0.8, 0]} />
       </Stage>
       <div className="pointer-events-none absolute inset-x-3 top-3 flex items-center justify-between">
-        <span className="inline-flex items-center gap-1.5 rounded-full border border-jl-yellow/40 bg-[#050a35]/80 px-3 py-1 text-[10px] font-bold uppercase tracking-widest text-jl-yellow">
+        <span className="inline-flex items-center gap-1.5 rounded-full border border-jl-yellow/40 bg-[#211c13]/80 px-3 py-1 text-[10px] font-bold uppercase tracking-widest text-jl-yellow">
           <RotateCw size={12} /> Drag to orbit 360°
         </span>
         <button
           type="button"
           onClick={() => setAuto((a) => !a)}
-          className="pointer-events-auto inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-[#050a35]/85 px-3 py-1 text-[10px] font-bold uppercase tracking-widest text-white transition hover:border-jl-yellow hover:text-jl-yellow"
+          className="pointer-events-auto inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-[#211c13]/85 px-3 py-1 text-[10px] font-bold uppercase tracking-widest text-white transition hover:border-jl-yellow hover:text-jl-yellow"
           aria-label={auto ? 'Pause 3D rotation' : 'Resume 3D rotation'}
         >
           {auto ? <><Pause size={11} /> Pause</> : <><Play size={11} /> Spin</>}

@@ -48,7 +48,7 @@ function HDR() {
 export function Lights({ shadowSize = 40, shadows = true }) {
   return (
     <>
-      <hemisphereLight args={['#cfe4ff', '#b89a72', 0.95]} />
+      <hemisphereLight args={['#f3e8cd', '#b89a72', 0.95]} />
       <directionalLight
         position={[24, 38, 22]}
         intensity={2.4}
@@ -62,7 +62,7 @@ export function Lights({ shadowSize = 40, shadows = true }) {
         shadow-camera-bottom={-shadowSize / 2}
         shadow-camera-far={120}
       />
-      <directionalLight position={[-18, 12, -16]} intensity={0.75} color="#4d79ff" />
+      <directionalLight position={[-18, 12, -16]} intensity={0.75} color="#ddbb6f" />
       <Suspense fallback={null}><HDR /></Suspense>
     </>
   )
@@ -104,7 +104,7 @@ export function Stage({ children, fallback = null, camera = { position: [12, 5, 
           camera={camera}
           onCreated={({ gl }) => { gl.toneMappingExposure = 1.08 }}
         >
-          {fog && <fog attach="fog" args={['#091134', 32, 130]} />}
+          {fog && <fog attach="fog" args={['#231d14', 32, 130]} />}
           <Lights shadows={castShadows} />
           <Suspense fallback={null}>{children}</Suspense>
         </Canvas>

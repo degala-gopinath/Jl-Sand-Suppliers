@@ -14,7 +14,7 @@ function Logo() {
       <img src="/assets/images/jl-logo-mark.webp" alt="" width="192" height="166" className="logo-mark h-11 w-auto object-contain sm:h-12" />
       <span className="leading-tight">
         <span className="block font-display text-sm uppercase tracking-wide text-jl-ivory">JL Sand Suppliers</span>
-        <span className="block text-[10px] uppercase tracking-[0.2em] text-jl-sand">Hyderabad · Construction Supplies</span>
+        <span className="block text-[10px] uppercase tracking-[0.2em] text-[#8A6418]">Hyderabad · Construction Supplies</span>
       </span>
     </Link>
   )
@@ -38,7 +38,7 @@ export function Header() {
   }, [])
 
   return (
-    <header className={`site-header fixed inset-x-0 top-0 z-50 transition-[background-color,box-shadow,border-color] duration-300 ${solid || open ? 'header-scrolled' : 'bg-gradient-to-b from-black/70 to-transparent'}`}>
+    <header className={`site-header fixed inset-x-0 top-0 z-50 transition-[background-color,box-shadow,border-color] duration-300 ${solid || open ? 'header-scrolled' : 'bg-gradient-to-b from-white/85 to-transparent'}`}>
       <a href="#main" onClick={(e) => { e.preventDefault(); document.getElementById('main')?.focus() }} className="sr-only focus:not-sr-only focus:absolute focus:left-3 focus:top-3 focus:z-50 focus:bg-jl-yellow focus:px-3 focus:py-2 focus:text-jl-black">Skip to content</a>
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-5 sm:h-20">
         <Logo />
@@ -63,7 +63,7 @@ export function Header() {
           </ul>
         </nav>
         <div className="flex items-center gap-2">
-          <a href={telLink} className="btn-call hidden items-center gap-2 rounded-lg bg-jl-yellow px-4 py-2.5 text-xs font-extrabold uppercase tracking-wider text-jl-black shadow-[0_6px_20px_-6px_rgba(245,197,66,0.6)] transition hover:-translate-y-0.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-white sm:flex">
+          <a href={telLink} className="btn-call hidden items-center gap-2 rounded-lg bg-jl-yellow px-4 py-2.5 text-xs font-extrabold uppercase tracking-wider text-jl-black shadow-[0_6px_20px_-6px_rgba(229,190,101,0.6)] transition hover:-translate-y-0.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-white sm:flex">
             <Phone size={14} className="btn-icon" aria-hidden />{business.phoneDisplay}
           </a>
           <button className="grid h-11 w-11 place-items-center text-jl-ivory xl:hidden" aria-expanded={open} aria-controls="mobile-nav" aria-label={open ? 'Close menu' : 'Open menu'} onClick={() => setOpen((o) => !o)}>
@@ -159,19 +159,19 @@ export function Footer() {
   }, [])
 
   return (
-    <footer ref={root} className="footer-3d relative isolate overflow-hidden border-t border-white/10 text-jl-ivory/70">
+    <footer ref={root} className="footer-3d relative isolate overflow-hidden border-t border-jl-primary/25 text-jl-secondary/75">
       <div className="pointer-events-none absolute inset-0 -z-10" aria-hidden>
-        <img src={imgSmall('hero-unloading.webp')} alt="" width="640" height="427" loading="lazy" decoding="async" className="absolute inset-0 h-full w-full object-cover object-center opacity-[0.12] mix-blend-luminosity" />
-        <div className="absolute inset-0 bg-gradient-to-b from-[#050a35] via-[#050a35]/85 to-[#03061f]" />
-        <div className="absolute inset-x-0 bottom-6 select-none whitespace-nowrap text-center font-display uppercase leading-none text-white/[0.03]" style={{ fontSize: 'clamp(3.5rem, 11.5vw, 11rem)' }}>JL Sand Suppliers</div>
+        <img src={imgSmall('hero-unloading.webp')} alt="" width="640" height="427" loading="lazy" decoding="async" className="absolute inset-0 h-full w-full object-cover object-center opacity-[0.06] mix-blend-multiply grayscale" />
+        <div className="absolute inset-0 bg-gradient-to-b from-[#FFFDF8] via-[#FFFDF8]/90 to-[#F3EADA]" />
+        <div className="absolute inset-x-0 bottom-6 select-none whitespace-nowrap text-center font-display uppercase leading-none text-jl-primary/[0.07]" style={{ fontSize: 'clamp(3.5rem, 11.5vw, 11rem)' }}>JL Sand Suppliers</div>
       </div>
 
       {/* quotation CTA band */}
-      <div className="relative border-b border-white/10 bg-gradient-to-b from-[#172255] to-[#0a1236] shadow-[0_12px_30px_-12px_rgba(0,0,0,.7)]">
+      <div className="relative border-b border-[#A87817]/40 bg-[linear-gradient(135deg,#F4DFA4_0%,#E5BE65_40%,#C99524_100%)] shadow-[0_12px_30px_-16px_rgba(120,90,20,.6)]">
         <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-5 px-5 py-8">
           <motion.div initial={{ opacity: 0, x: reduced ? 0 : -20 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} transition={{ duration: 0.5 }}>
-            <p className="text-xs font-bold uppercase tracking-widest text-jl-yellow">Your construction supply partner</p>
-            <h2 className="mt-2 font-display text-2xl text-white">Let’s build your next project.</h2>
+            <p className="font-lux text-xs font-bold uppercase tracking-[0.25em] text-[#5E4410]">Your construction supply partner</p>
+            <h2 className="mt-2 font-display text-2xl text-jl-secondary">Let’s build your next project.</h2>
           </motion.div>
           <Btn to="/contact" magnetic>Request a quote</Btn>
         </div>
@@ -187,15 +187,15 @@ export function Footer() {
           <p className="mt-4 text-xs font-bold uppercase tracking-wider text-jl-yellow">Quality materials · Reliable supply</p>
         </FCol>
         <FCol reduced={reduced} i={1}>
-          <h3 className="mb-4 flex items-center gap-2 font-display text-sm uppercase tracking-wider text-jl-ivory"><span className="h-[2px] w-5 bg-gradient-to-r from-[#ffd04d] to-[#c48a00]" aria-hidden />Materials</h3>
+          <h3 className="mb-4 flex items-center gap-2 font-display text-sm uppercase tracking-wider text-jl-ivory"><span className="h-[2px] w-5 bg-gradient-to-r from-[#E5BE65] to-[#A87817]" aria-hidden />Materials</h3>
           <ul className="space-y-2.5 text-sm">{products.map((p) => <li key={p.slug}><FLink to={`/products/${p.slug}`}>{p.name}</FLink></li>)}</ul>
         </FCol>
         <FCol reduced={reduced} i={2}>
-          <h3 className="mb-4 flex items-center gap-2 font-display text-sm uppercase tracking-wider text-jl-ivory"><span className="h-[2px] w-5 bg-gradient-to-r from-[#ffd04d] to-[#c48a00]" aria-hidden />Company</h3>
+          <h3 className="mb-4 flex items-center gap-2 font-display text-sm uppercase tracking-wider text-jl-ivory"><span className="h-[2px] w-5 bg-gradient-to-r from-[#E5BE65] to-[#A87817]" aria-hidden />Company</h3>
           <ul className="space-y-2.5 text-sm">{nav.map((n) => <li key={n.to}><FLink to={n.to}>{n.label}</FLink></li>)}</ul>
         </FCol>
         <FCol reduced={reduced} i={3}>
-          <h3 className="mb-4 flex items-center gap-2 font-display text-sm uppercase tracking-wider text-jl-ivory"><span className="h-[2px] w-5 bg-gradient-to-r from-[#ffd04d] to-[#c48a00]" aria-hidden />Contact</h3>
+          <h3 className="mb-4 flex items-center gap-2 font-display text-sm uppercase tracking-wider text-jl-ivory"><span className="h-[2px] w-5 bg-gradient-to-r from-[#E5BE65] to-[#A87817]" aria-hidden />Contact</h3>
           <ul className="space-y-3 text-sm">
             <li className="f-row flex items-center gap-3"><span className="f-icon" aria-hidden><Phone size={14} /></span><FLink href={telLink}>{business.phoneDisplay}</FLink></li>
             <li className="f-row flex items-center gap-3"><span className="f-icon" aria-hidden><MessageCircle size={14} /></span><FLink href={waLink()} external>WhatsApp</FLink></li>
@@ -206,7 +206,7 @@ export function Footer() {
           </ul>
         </FCol>
       </div>
-      <div className="relative border-t border-white/10 bg-black/25 px-5 pb-36 pt-6 text-center text-xs text-jl-ivory/50 sm:pb-6 sm:pr-40">
+      <div className="relative border-t border-white/10 bg-jl-primary/10 px-5 pb-36 pt-6 text-center text-xs text-jl-secondary/60 sm:pb-6 sm:pr-40">
         © {new Date().getFullYear()} {business.name}, {business.city}. All rights reserved. Rates are confirmed by phone or WhatsApp. Reference visuals are illustrative.
       </div>
     </footer>

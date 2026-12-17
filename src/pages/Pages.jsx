@@ -36,7 +36,7 @@ export function Products() {
         <label className="relative block max-w-md">
           <span className="sr-only">Search materials</span>
           <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-jl-ivory/50" size={18} />
-          <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search materials or applications…" className="w-full rounded-lg border border-white/15 bg-white/5 py-3 pl-10 pr-4 text-jl-ivory placeholder:text-jl-ivory/40 focus:border-jl-yellow focus:outline-none" />
+          <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search materials or applications…" className="w-full rounded-lg border border-white/15 bg-jl-primary/10 py-3 pl-10 pr-4 text-jl-ivory placeholder:text-jl-ivory/40 focus:border-jl-yellow focus:outline-none" />
         </label>
       </PageHero>
       <section className="relative isolate overflow-hidden bg-jl-black pb-24 pt-4">
@@ -54,7 +54,7 @@ export function Products() {
             <motion.div key={p.slug} layout initial={{ opacity: 0, scale: 0.94, rotateX: -8 }} animate={{ opacity: 1, scale: 1, rotateX: 0 }} exit={{ opacity: 0, scale: 0.94 }} transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }} style={{ transformPerspective: 1200 }}>
             <Reveal variant={i % 2 ? 'swingR' : 'swingL'} delay={(i % 2) * 0.08} className="h-full">
               <Tilt className="h-full rounded-2xl">
-                <article className="card-cine group grid h-full overflow-hidden rounded-2xl border border-white/10 bg-jl-char sm:grid-cols-5">
+                <article className="card-cine group grid h-full overflow-hidden rounded-2xl border border-jl-primary/20 bg-white sm:grid-cols-5">
                   <Link to={`/products/${p.slug}`} className="sm:col-span-2" aria-label={`${p.name} details`}>
                     <Swatch sw={p.swatch} label={p.name} className="h-48 sm:h-full" seed={i + 11} sizes="(min-width: 768px) 260px, 100vw" />
                   </Link>
@@ -63,7 +63,7 @@ export function Products() {
                       <span className="inline-block rounded-full bg-jl-yellow/15 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-jl-yellow">{p.unit}</span>
                       <h2 className="mt-2 font-display text-2xl uppercase text-jl-ivory"><Link to={`/products/${p.slug}`} className="hover:text-jl-yellow">{p.name}</Link></h2>
                       <p className="mt-2 text-sm text-jl-ivory/70">{p.short}</p>
-                      <ul className="mt-4 flex flex-wrap gap-1.5">{p.grades.map((g) => <li key={g} className="rounded-md bg-white/5 px-2 py-1 text-[11px] text-jl-sand">{g}</li>)}</ul>
+                      <ul className="mt-4 flex flex-wrap gap-1.5">{p.grades.map((g) => <li key={g} className="rounded-md bg-jl-primary/10 px-2 py-1 text-[11px] text-[#8A6418]">{g}</li>)}</ul>
                     </div>
                     <div className="mt-5"><EnquiryButtons item={p.name} small /></div>
                   </div>
@@ -112,22 +112,22 @@ export function ProductDetail() {
       </PageHero>
       <section className="bg-jl-black pb-20">
         <div className="mx-auto grid max-w-7xl gap-8 px-5 lg:grid-cols-2">
-          <Reveal variant="spin" className="overflow-hidden rounded-2xl border border-white/10 bg-gradient-to-b from-[#172452] to-jl-char">
+          <Reveal variant="spin" className="overflow-hidden rounded-2xl border border-jl-primary/20 bg-white">
             <Poster3D height="h-80 sm:h-[26rem]" image={`${p.slug}.webp`} label={`${p.name} photograph`}>
               <MaterialViewer slug={p.slug} height="h-80 sm:h-[26rem]" />
             </Poster3D>
-            <p className="border-t border-white/10 px-4 py-3 text-[11px] text-jl-ivory/50">Interactive 3D illustration — drag to rotate. Not a product photograph.</p>
+            <p className="border-t border-jl-primary/20 px-4 py-3 text-[11px] text-jl-ivory/50">Interactive 3D illustration — drag to rotate. Not a product photograph.</p>
           </Reveal>
           <div className="grid gap-6">
-            <Reveal variant="flipX" className="group overflow-hidden rounded-2xl border border-white/10">
+            <Reveal variant="flipX" className="group overflow-hidden rounded-2xl border border-jl-primary/20">
               <Swatch sw={p.swatch} label={p.name} className="h-56" seed={idx + 21} sizes="(min-width: 1024px) 600px, 100vw" />
             </Reveal>
             <Reveal variant="depth" delay={0.1} className="grid gap-6 sm:grid-cols-2">
-              <div className="rounded-xl border border-white/10 bg-jl-char p-5">
+              <div className="rounded-xl border border-jl-primary/20 bg-white p-5">
                 <h2 className="font-display text-sm uppercase tracking-wider text-jl-yellow">Grades &amp; sizes</h2>
                 <ul className="mt-3 space-y-2 text-sm text-jl-ivory/85">{p.grades.map((g) => <li key={g} className="flex gap-2"><Check size={16} className="mt-0.5 shrink-0 text-jl-yellow" />{g}</li>)}</ul>
               </div>
-              <div className="rounded-xl border border-white/10 bg-jl-char p-5">
+              <div className="rounded-xl border border-jl-primary/20 bg-white p-5">
                 <h2 className="font-display text-sm uppercase tracking-wider text-jl-yellow">Applications</h2>
                 <ul className="mt-3 space-y-2 text-sm text-jl-ivory/85">{p.applications.map((g) => <li key={g} className="flex gap-2"><Check size={16} className="mt-0.5 shrink-0 text-jl-yellow" />{g}</li>)}</ul>
               </div>
@@ -135,7 +135,7 @@ export function ProductDetail() {
           </div>
         </div>
         <div className="mx-auto mt-10 max-w-7xl px-5">
-          <div className="flex flex-col justify-between gap-4 border-t border-white/10 pt-8 sm:flex-row sm:items-center">
+          <div className="flex flex-col justify-between gap-4 border-t border-jl-primary/20 pt-8 sm:flex-row sm:items-center">
             <p className="flex items-start gap-2 text-sm text-jl-ivory/65"><Info size={16} className="mt-0.5 shrink-0 text-jl-yellow" />Suitability for specific structural work should be confirmed with your engineer. Rates are quoted {p.unit}.</p>
             <Link to={`/products/${next.slug}`} className="inline-flex items-center gap-2 font-display uppercase text-jl-yellow hover:underline">Next: {next.name}<ArrowRight size={16} /></Link>
           </div>
@@ -158,7 +158,7 @@ export function LorryDelivery() {
     <>
       <PageHero variant="slide" image="sand-lorry.webp" eyebrow="Lorry Delivery" title="The right lorry for every site" sub="Choose a vehicle class and send a booking request. We confirm vehicle, load and timing with you directly." />
 
-      <section className="bg-[#04082a] py-14">
+      <section className="bg-gradient-to-b from-[#FFFDF8] to-[#F7F0E1] py-14">
         <div className="mx-auto max-w-7xl px-5">
           <Poster3D height="h-[420px]">
             <FleetShowcase3D compact />
@@ -172,14 +172,14 @@ export function LorryDelivery() {
           {fleet.map((f, i) => (
             <Reveal key={f.id} variant="drive" delay={i * 0.14} className="h-full">
               <Tilt className="h-full rounded-2xl">
-                <article className="card-cine flex h-full flex-col overflow-hidden rounded-2xl border border-white/10 bg-gradient-to-b from-[#172452] to-jl-char">
+                <article className="card-cine flex h-full flex-col overflow-hidden rounded-2xl border border-jl-primary/20 bg-white">
                   <div className="group relative h-64 overflow-hidden">
                     <img {...imgProps('sand-lorry.webp', '(min-width: 1024px) 400px, 100vw')} alt={`${f.name} — reference lorry photograph`} width="640" height="427" className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" loading="lazy" decoding="async" />
                     <span className="absolute bottom-2 left-2 rounded-md bg-black/75 px-2.5 py-1 text-xs text-white">Reference vehicle · class to be confirmed</span>
                   </div>
                   <div className="flex flex-1 flex-col p-6">
                     <h2 className="font-display text-2xl uppercase text-jl-ivory">{f.name}</h2>
-                    <p className="mt-1 text-xs text-jl-sand">{SHOW_UNVERIFIED_CAPACITY ? f.listedCapacity : 'Load capacity confirmed when you book.'}</p>
+                    <p className="mt-1 text-xs text-[#8A6418]">{SHOW_UNVERIFIED_CAPACITY ? f.listedCapacity : 'Load capacity confirmed when you book.'}</p>
                     <ul className="mt-4 flex-1 space-y-2 text-sm text-jl-ivory/80">{f.uses.map((u) => <li key={u} className="flex gap-2"><Check size={16} className="mt-0.5 shrink-0 text-jl-yellow" />{u}</li>)}</ul>
                     <div className="mt-6 flex flex-wrap gap-2">
                       <Btn small href={waLink(`Hello JL Sand Suppliers, I'd like to book a ${f.name}.\nMaterial: \nDelivery area: \nPreferred date: `)} variant="yellow">Book this lorry</Btn>
@@ -194,18 +194,18 @@ export function LorryDelivery() {
         <p className="mx-auto mt-4 max-w-7xl px-5 text-xs text-jl-ivory/45">Reference vehicle photograph; actual vehicle configuration and availability are confirmed at booking.</p>
       </section>
 
-      <section className="bg-jl-ivory py-20">
+      <section className="bg-gradient-to-b from-[#FBF7EF] to-white py-20">
         <div className="mx-auto max-w-7xl px-5">
-          <Heading dark eyebrow="Delivery process" title="Five steps from order to unloading" />
+          <Heading eyebrow="Delivery process" title="Five steps from order to unloading" />
           <div className="relative">
-          <div className="absolute left-0 right-0 top-6 hidden h-[3px] bg-jl-black/10 md:block" aria-hidden="true">
+          <div className="absolute left-0 right-0 top-6 hidden h-[3px] bg-jl-primary/20 md:block" aria-hidden="true">
             <motion.div className="h-full origin-left bg-jl-yellow" initial={{ scaleX: 0 }} whileInView={{ scaleX: 1 }} viewport={{ once: true }} transition={{ duration: 1.4 }} />
           </div>
           <ol className="relative grid gap-6 md:grid-cols-5">
             {deliverySteps.map((s, i) => (
               <Reveal as="li" key={s} variant="flipX" delay={i * 0.12} className="relative">
-                <span className="relative z-10 grid h-12 w-12 place-items-center rounded-full bg-jl-black font-display text-jl-yellow">{i + 1}</span>
-                <p className="mt-3 font-display text-lg uppercase text-jl-black">{s}</p>
+                <span className="relative z-10 grid h-12 w-12 place-items-center rounded-full bg-white font-display text-[#A87817] shadow-[0_0_0_2px_#E5BE65]">{i + 1}</span>
+                <p className="mt-3 font-display text-lg uppercase text-jl-secondary">{s}</p>
                 {i < 4 && <span className="sr-only">then</span>}
               </Reveal>
             ))}
@@ -246,7 +246,7 @@ export function Prices() {
         <div className="mx-auto max-w-6xl px-5">
           <div className="mb-12"><LoadEstimator /></div>
 
-          <div role="tablist" aria-label="Material categories" onKeyDown={onKey} className="flex gap-2 overflow-x-auto border-b border-white/10 px-1 pb-2">
+          <div role="tablist" aria-label="Material categories" onKeyDown={onKey} className="flex gap-2 overflow-x-auto border-b border-jl-primary/20 px-1 pb-2">
             {priceTabs.map((t) => (
               <button key={t.id} id={`tab-${t.id}`} role="tab" aria-selected={tab === t.id} aria-controls={`panel-${t.id}`} tabIndex={tab === t.id ? 0 : -1} onClick={() => setTab(t.id)}
                 className="key3d relative mb-2 mt-1 whitespace-nowrap px-4 py-2.5 text-xs font-bold uppercase tracking-wider">
@@ -274,11 +274,11 @@ export function Prices() {
                   initial={{ opacity: 0, x: -12 }}
                   animate={{ opacity: 1, x: 0 }}
                   transition={{ delay: i * 0.05 }}
-                  className="card-cine flex flex-col justify-between gap-4 rounded-xl border border-white/10 bg-jl-char p-5 sm:flex-row sm:items-center"
+                  className="card-cine flex flex-col justify-between gap-4 rounded-xl border border-jl-primary/20 bg-white p-5 sm:flex-row sm:items-center"
                 >
                   <div>
                     <h2 className="font-display text-lg uppercase text-jl-ivory">{it.name}</h2>
-                    <p className="text-xs uppercase tracking-wider text-jl-sand">{it.unit}</p>
+                    <p className="text-xs uppercase tracking-wider text-[#8A6418]">{it.unit}</p>
                   </div>
                   <div className="flex flex-wrap items-center gap-3">
                     <span className="font-display text-xl text-jl-yellow">{it.rate ? `₹${it.rate}` : "Request Today's Rate"}</span>
@@ -294,7 +294,7 @@ export function Prices() {
             <div className="md:col-span-2">
               <h2 className="flex items-center gap-2 font-display uppercase text-jl-ivory"><Info size={18} className="text-jl-yellow" />Why rates vary</h2>
               <p className="mt-2 text-sm text-jl-ivory/75">Construction material rates may vary based on:</p>
-              <ul className="mt-3 flex flex-wrap gap-2">{rateFactors.map((r) => <li key={r} className="rounded-lg bg-black/35 px-3 py-1.5 text-xs text-jl-sand">{r}</li>)}</ul>
+              <ul className="mt-3 flex flex-wrap gap-2">{rateFactors.map((r) => <li key={r} className="rounded-lg bg-jl-primary/10 px-3 py-1.5 text-xs text-[#7A5A14]">{r}</li>)}</ul>
             </div>
             <div className="flex flex-col justify-center gap-2">
               <Btn href={waLink("Hello JL Sand Suppliers, I need a bulk quotation.\nProject location: \nMaterials: \nApprox. loads: \nSchedule: ")} variant="yellow">Bulk Quotation</Btn>
@@ -375,7 +375,7 @@ export function Services() {
           </div>
           <div ref={track} className="coverflow-track no-scrollbar flex snap-x snap-mandatory gap-5 overflow-x-auto pb-4" tabIndex={0} aria-label="Services carousel">
             {services.map((s, i) => (
-              <motion.article key={s.title} initial={{ opacity: 0, x: 40 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} transition={{ delay: (i % 4) * 0.06 }} className="service-card group relative w-[82%] shrink-0 snap-start overflow-hidden rounded-xl border border-white/10 sm:w-[46%] lg:w-[31%]">
+              <motion.article key={s.title} initial={{ opacity: 0, x: 40 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} transition={{ delay: (i % 4) * 0.06 }} className="service-card group relative w-[82%] shrink-0 snap-start overflow-hidden rounded-xl border border-jl-primary/20 sm:w-[46%] lg:w-[31%]">
                 <ServicePhoto index={i} className="h-72" />
                 <div className="absolute inset-x-0 bottom-0 p-6">
                   <span className="font-display text-4xl text-jl-yellow/85">0{i + 1}</span>
@@ -387,7 +387,7 @@ export function Services() {
           </div>
         </div>
       </section>
-      <section className="bg-jl-ivory py-20">
+      <section className="bg-gradient-to-b from-[#FBF7EF] to-white py-20">
         <div className="mx-auto max-w-7xl space-y-16 px-5">
           {services.map((s, i) => (
             <div key={s.title} className={`grid items-center gap-8 md:grid-cols-2 ${i % 2 ? 'md:[&>*:first-child]:order-2' : ''}`}>
@@ -397,9 +397,9 @@ export function Services() {
                 </Tilt>
               </MaskReveal>
               <Reveal variant={i % 2 ? 'swingL' : 'swingR'}>
-                <Eyebrow dark>Service 0{i + 1}</Eyebrow>
-                <h2 className="font-display text-3xl uppercase text-jl-black">{s.title}</h2>
-                <p className="mt-3 text-jl-char/80">{s.text}</p>
+                <Eyebrow>Service 0{i + 1}</Eyebrow>
+                <h2 className="font-display text-3xl uppercase text-jl-secondary">{s.title}</h2>
+                <p className="mt-3 text-jl-secondary/75">{s.text}</p>
                 <div className="mt-5"><Btn href={waLink(`Hello JL Sand Suppliers, I'm enquiring about ${s.title.toLowerCase()}.`)} variant="dark" icon={MessageCircle}>Enquire</Btn></div>
               </Reveal>
             </div>
@@ -439,7 +439,7 @@ export function DeliveryAreas() {
             <label className="relative block">
               <span className="sr-only">Search your area</span>
               <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-jl-ivory/50" size={18} />
-              <input value={q} onChange={(e) => { setQ(e.target.value); setSel(null) }} placeholder="Search your area (e.g. Kondapur)" className="w-full rounded-lg border border-white/15 bg-white/5 py-3.5 pl-10 pr-4 text-jl-ivory placeholder:text-jl-ivory/40 focus:border-jl-yellow focus:outline-none" />
+              <input value={q} onChange={(e) => { setQ(e.target.value); setSel(null) }} placeholder="Search your area (e.g. Kondapur)" className="w-full rounded-lg border border-white/15 bg-jl-primary/10 py-3.5 pl-10 pr-4 text-jl-ivory placeholder:text-jl-ivory/40 focus:border-jl-yellow focus:outline-none" />
             </label>
             <motion.ul layout className="mt-5 flex flex-wrap gap-x-2 gap-y-3" aria-live="polite">
               <AnimatePresence mode="popLayout" initial={false}>
@@ -451,7 +451,7 @@ export function DeliveryAreas() {
               </AnimatePresence>
             </motion.ul>
             {!filtered.length && <p className="mt-4 text-sm text-jl-ivory/70">“{q}” isn't in our listed areas yet — we may still deliver there. Ask us below.</p>}
-            <div className="mt-8 rounded-xl border border-white/10 bg-jl-char p-5">
+            <div className="mt-8 rounded-xl border border-jl-primary/20 bg-white p-5">
               <p className="text-sm text-jl-ivory/85">{target ? <>Check delivery availability for <strong className="text-jl-yellow">{target}</strong>:</> : 'Select or search an area to check delivery availability.'}</p>
               <div className="mt-4 flex flex-wrap gap-2">
                 <Btn href={waLink(`Hello JL Sand Suppliers, do you deliver to ${target || '[my area]'}?\nMaterial: \nQuantity: `)} variant="wa" icon={MessageCircle}>Ask on WhatsApp</Btn>
@@ -461,24 +461,24 @@ export function DeliveryAreas() {
             </div>
           </div>
           <Tilt className="rounded-2xl">
-            <Reveal variant="depth" className="relative overflow-hidden rounded-2xl border border-white/10 bg-[#0d153b]">
+            <Reveal variant="depth" className="relative overflow-hidden rounded-2xl border border-jl-primary/20 bg-[#292217]">
               <svg viewBox="0 0 600 460" className="h-full w-full" role="img" aria-label="Stylised illustration of delivery routes from the depot to Hyderabad areas (not to scale)">
                 <defs><pattern id="grid" width="30" height="30" patternUnits="userSpaceOnUse"><path d="M30 0H0V30" fill="none" stroke="#ffffff10" /></pattern></defs>
                 <rect width="600" height="460" fill="url(#grid)" />
-                <path d="M40 300 C 160 200, 260 360, 360 240 S 540 160, 580 220" stroke="#2a3a6a" strokeWidth="14" fill="none" opacity="0.6" />
+                <path d="M40 300 C 160 200, 260 360, 360 240 S 540 160, 580 220" stroke="#554630" strokeWidth="14" fill="none" opacity="0.6" />
                 <ellipse cx="300" cy="230" rx="250" ry="175" fill="none" stroke="#ffffff18" strokeDasharray="4 6" />
                 {nodes.map((n, i) => {
                   const on = !target || n.a === target || filtered.includes(n.a)
                   return (
                     <g key={n.a} opacity={on ? 1 : 0.25} style={{ cursor: 'pointer' }} onClick={() => setSel(n.a)}>
-                      <path d={`M300 230 Q ${(300 + n.x) / 2 + (i % 2 ? 40 : -40)} ${(230 + n.y) / 2 - 30} ${n.x} ${n.y}`} className="route" stroke={n.a === target ? '#FFB800' : '#FFB80066'} strokeWidth={n.a === target ? 3 : 1.5} fill="none" style={{ animationDelay: `${i * 0.15}s` }} />
-                      <circle cx={n.x} cy={n.y} r={n.a === target ? 7 : 4.5} fill={n.a === target ? '#FFB800' : '#D8BE96'} />
+                      <path d={`M300 230 Q ${(300 + n.x) / 2 + (i % 2 ? 40 : -40)} ${(230 + n.y) / 2 - 30} ${n.x} ${n.y}`} className="route" stroke={n.a === target ? '#C99524' : '#C9952466'} strokeWidth={n.a === target ? 3 : 1.5} fill="none" style={{ animationDelay: `${i * 0.15}s` }} />
+                      <circle cx={n.x} cy={n.y} r={n.a === target ? 7 : 4.5} fill={n.a === target ? '#C99524' : '#D8BE96'} />
                       <text x={n.x} y={n.y - 10} textAnchor="middle" fontSize="11" fill="#F5F2EA" opacity="0.9">{n.a}</text>
                     </g>
                   )
                 })}
-                <circle cx="300" cy="230" r="12" fill="#FFB800" /><circle cx="300" cy="230" r="22" fill="none" stroke="#FFB800" className="ping" />
-                <text x="300" y="262" textAnchor="middle" fontSize="11" fill="#FFB800" fontWeight="bold">JL DEPOT</text>
+                <circle cx="300" cy="230" r="12" fill="#C99524" /><circle cx="300" cy="230" r="22" fill="none" stroke="#C99524" className="ping" />
+                <text x="300" y="262" textAnchor="middle" fontSize="11" fill="#C99524" fontWeight="bold">JL DEPOT</text>
               </svg>
               <p className="absolute bottom-2 left-3 text-[10px] text-jl-ivory/45">Stylised illustration — tap a hub to check availability.</p>
             </Reveal>
@@ -527,21 +527,21 @@ export function About() {
           </div>
         </div>
       </section>
-      <section className="bg-jl-ivory py-20">
+      <section className="bg-gradient-to-b from-[#FBF7EF] to-white py-20">
         <div className="mx-auto max-w-7xl px-5">
-          <Heading dark eyebrow="Timeline" title="Our journey" />
+          <Heading eyebrow="Timeline" title="Our journey" />
           <Timeline>
             {[[business.since, 'JL Sand Suppliers begins supplying construction materials in Hyderabad.'], ['Growth', 'Product range expands to river sand, M sand, aggregates, red bricks, kankara and crusher dust.'], ['Today', 'Serving homeowners, contractors and builders across Hyderabad, Secunderabad and Cyberabad.']].map(([y, t], i) => (
               <Reveal as="li" key={y} variant="flipY" delay={i * 0.12} className="relative mb-10 last:mb-0">
-                <span className="absolute -left-[2.6rem] top-1 h-4 w-4 rounded-full border-4 border-jl-ivory bg-jl-yellow" />
-                <p className="font-display text-2xl text-jl-black">{y}</p>
-                <p className="text-jl-char/80">{t}</p>
+                <span className="absolute -left-[2.6rem] top-1 h-4 w-4 rounded-full border-4 border-white bg-jl-yellow" />
+                <p className="font-display text-2xl text-jl-secondary">{y}</p>
+                <p className="text-jl-secondary/75">{t}</p>
               </Reveal>
             ))}
           </Timeline>
           <div className="mt-14 grid gap-6 md:grid-cols-2">
-            <Reveal variant="swingL" className="rounded-2xl bg-jl-black p-8"><Eyebrow>Mission</Eyebrow><p className="text-lg text-jl-ivory/85">To make buying construction materials in Hyderabad simple — the right material, a clear rate and dependable delivery to site.</p></Reveal>
-            <Reveal variant="swingR" delay={0.1} className="rounded-2xl bg-jl-yellow p-8"><Eyebrow dark>Vision</Eyebrow><p className="text-lg text-jl-black/85">To be the supplier Hyderabad's builders, contractors and homeowners call first for every load.</p></Reveal>
+            <Reveal variant="swingL" className="rounded-2xl border border-jl-primary/20 bg-white p-8 shadow-[0_18px_40px_-28px_rgba(120,90,20,0.55)]"><Eyebrow>Mission</Eyebrow><p className="text-lg text-jl-ivory/85">To make buying construction materials in Hyderabad simple — the right material, a clear rate and dependable delivery to site.</p></Reveal>
+            <Reveal variant="swingR" delay={0.1} className="rounded-2xl bg-jl-yellow p-8"><Eyebrow>Vision</Eyebrow><p className="text-lg text-jl-secondary/85">To be the supplier Hyderabad's builders, contractors and homeowners call first for every load.</p></Reveal>
           </div>
         </div>
       </section>
@@ -610,7 +610,7 @@ export function ReviewsFaq() {
       <CustomerReviews />
       <section className="concrete-bg relative overflow-hidden py-20">
         <div className="mx-auto max-w-4xl px-5">
-          <Heading dark eyebrow="FAQ" title="Frequently asked questions" />
+          <Heading eyebrow="FAQ" title="Frequently asked questions" />
           <ol className="space-y-4">
             {faqs.map((f, i) => (
               <Reveal as="li" key={f.q} variant="drop" delay={Math.min(i, 4) * 0.05}>
@@ -701,7 +701,7 @@ export function Contact() {
     if (Object.keys(v).length) { document.getElementById(`f-${Object.keys(v)[0]}`)?.focus(); return }
     setPreview(quoteMessage(f))
   }
-  const field = 'mt-1.5 w-full rounded-lg border border-white/15 bg-white/5 px-3.5 py-3 text-jl-ivory placeholder:text-jl-ivory/35 focus:border-jl-yellow focus:outline-none'
+  const field = 'mt-1.5 w-full rounded-lg border border-white/15 bg-jl-primary/10 px-3.5 py-3 text-jl-ivory placeholder:text-jl-ivory/35 focus:border-jl-yellow focus:outline-none'
   const today = new Date().toLocaleDateString('sv-SE', { timeZone: 'Asia/Kolkata' })
 
   return (
@@ -718,7 +718,7 @@ export function Contact() {
             viewport={{ once: true }}
             transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
             style={{ transformPerspective: 1400, transformOrigin: '50% 0%' }}
-            className="quote-form grid gap-5 rounded-2xl border border-white/10 bg-jl-char p-6 sm:grid-cols-2 sm:p-8 lg:col-span-3"
+            className="quote-form grid gap-5 rounded-2xl border border-jl-primary/20 bg-white p-6 sm:grid-cols-2 sm:p-8 lg:col-span-3"
             aria-label="Quote request form"
           >
             <Field err={err} id="name" label="Customer name" req><input id="f-name" required className={field} value={f.name} onChange={set('name')} autoComplete="name" aria-invalid={!!err.name} aria-describedby={err.name ? 'e-name' : undefined} /></Field>
@@ -768,14 +768,14 @@ export function Contact() {
               <Tilt className="rounded-2xl" tilt={6}>
                 <a href={waLink('Hello JL Sand Suppliers, I would like a quote.')} target="_blank" rel="noopener noreferrer" className="contact-card card-cine flex items-center gap-4 rounded-2xl border border-jl-wa/40 bg-jl-wa/10 p-6 text-jl-ivory focus:outline-none focus-visible:ring-2 focus-visible:ring-jl-yellow">
                   <span className="grid h-12 w-12 shrink-0 place-items-center rounded-xl bg-[#25B860] text-white"><MessageCircle aria-hidden /></span>
-                  <span><span className="block font-display uppercase text-white">Chat on WhatsApp</span><span className="text-sm text-jl-ivory/70">Send your area, material and quantity</span></span>
+                  <span><span className="block font-display uppercase text-jl-secondary">Chat on WhatsApp</span><span className="text-sm text-jl-ivory/70">Send your area, material and quantity</span></span>
                 </a>
               </Tilt>
             </Reveal>
             <Reveal variant="flipX" delay={0.29}>
               <Tilt className="rounded-2xl" tilt={6}>
-                <div className="contact-card card-cine rounded-2xl border border-white/10 bg-jl-char/60 p-6 text-sm text-jl-ivory/75">
-                  <p className="flex items-center gap-2 font-semibold text-white"><MapPin size={16} className="text-jl-yellow" aria-hidden />{business.city}, {business.region}</p>
+                <div className="contact-card card-cine rounded-2xl border border-jl-primary/20 bg-white/60 p-6 text-sm text-jl-ivory/75">
+                  <p className="flex items-center gap-2 font-semibold text-jl-secondary"><MapPin size={16} className="text-jl-yellow" aria-hidden />{business.city}, {business.region}</p>
                   <a href={`mailto:${business.email}`} className="mt-3 flex items-center gap-2 break-all hover:text-jl-yellow"><Mail size={16} className="shrink-0 text-jl-yellow" aria-hidden />{business.email}</a>
                   <a href="https://www.google.com/maps/search/?api=1&query=JL+Sand+Suppliers+Hyderabad" target="_blank" rel="noopener noreferrer" className="mt-3 flex items-center gap-2 hover:text-jl-yellow"><ExternalLink size={16} className="shrink-0 text-jl-yellow" aria-hidden />Find us on Google Maps</a>
                 </div>

@@ -248,7 +248,7 @@ export function CineGallery({ items }) {
         </button>
         <div className="min-w-[12rem] text-center" aria-live="polite">
           <p className="text-[11px] font-bold uppercase tracking-[.3em] text-jl-yellow">{String(front + 1).padStart(2, '0')} / {String(N).padStart(2, '0')}</p>
-          <p className="font-display text-xl uppercase text-white">{items[front].title}</p>
+          <p className="font-display text-xl uppercase text-jl-secondary">{items[front].title}</p>
         </div>
         <button type="button" onClick={() => go(1)} className="btn3d btn3d--dark btn3d--round grid h-12 w-12 place-items-center" aria-label="Next photo">
           <span className="btn-label"><ChevronRight size={20} /></span>

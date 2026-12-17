@@ -9,13 +9,13 @@ export function Truck({ className = '', style, beam = false, load = true, label 
       <svg viewBox="0 0 380 160" className="block h-auto w-full overflow-visible">
         <defs>
           <linearGradient id={`tk-cab-${u}`} x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0" stopColor="#ffe08a" /><stop offset=".45" stopColor="#F5C542" /><stop offset="1" stopColor="#c48a00" />
+            <stop offset="0" stopColor="#F4DFA4" /><stop offset=".45" stopColor="#E5BE65" /><stop offset="1" stopColor="#A87817" />
           </linearGradient>
           <linearGradient id={`tk-bed-${u}`} x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0" stopColor="#1d2a6b" /><stop offset="1" stopColor="#070d3a" />
+            <stop offset="0" stopColor="#4e412c" /><stop offset="1" stopColor="#251f15" />
           </linearGradient>
           <linearGradient id={`tk-glass-${u}`} x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0" stopColor="#9fd3ff" /><stop offset=".55" stopColor="#264a85" /><stop offset="1" stopColor="#0c1b44" />
+            <stop offset="0" stopColor="#eddab1" /><stop offset=".55" stopColor="#625137" /><stop offset="1" stopColor="#2e261a" />
           </linearGradient>
           <linearGradient id={`tk-sand-${u}`} x1="0" y1="0" x2="0" y2="1">
             <stop offset="0" stopColor="#f0d39f" /><stop offset="1" stopColor="#b58d55" />
@@ -28,12 +28,12 @@ export function Truck({ className = '', style, beam = false, load = true, label 
         {/* ground shadow */}
         <ellipse cx="190" cy="150" rx="175" ry="7" fill="#000" opacity=".35" />
         {/* chassis */}
-        <rect x="34" y="110" width="306" height="11" rx="3" fill="#101318" />
+        <rect x="34" y="110" width="306" height="11" rx="3" fill="#17130d" />
         {/* tipper body */}
         {load && <path d="M40 56 Q 90 22 140 30 Q 190 20 232 52 Z" fill={`url(#tk-sand-${u})`} />}
-        <path d="M30 52 H238 L230 110 H40 Z" fill={`url(#tk-bed-${u})`} stroke="#F5C542" strokeWidth="2" />
-        <path d="M44 66 H226 M46 84 H224" stroke="#F5C542" strokeOpacity=".35" strokeWidth="2" />
-        <text x="134" y="100" textAnchor="middle" fontFamily="Inter, Arial, sans-serif" fontWeight="900" fontSize="14" letterSpacing="1.5" fill="#F5C542">{label}</text>
+        <path d="M30 52 H238 L230 110 H40 Z" fill={`url(#tk-bed-${u})`} stroke="#E5BE65" strokeWidth="2" />
+        <path d="M44 66 H226 M46 84 H224" stroke="#E5BE65" strokeOpacity=".35" strokeWidth="2" />
+        <text x="134" y="100" textAnchor="middle" fontFamily="Inter, Arial, sans-serif" fontWeight="900" fontSize="14" letterSpacing="1.5" fill="#E5BE65">{label}</text>
         {/* hydraulic ram */}
         <path d="M236 106 L246 70" stroke="#6b7280" strokeWidth="5" strokeLinecap="round" />
         {/* cab */}
@@ -53,19 +53,19 @@ export function Truck({ className = '', style, beam = false, load = true, label 
         {/* wheels */}
         {[88, 140, 306].map((cx) => (
           <g key={cx} transform={`translate(${cx} 128)`}>
-            <circle r="21" fill="#0b0d10" />
+            <circle r="21" fill="#17130d" />
             <circle r="20" fill="none" stroke="#2b2f36" strokeWidth="3" />
             <g className="truck-wheel">
               <circle r="11" fill="#9aa1ab" />
               <circle r="11" fill="none" stroke="#5b616b" strokeWidth="2" />
               {[0, 72, 144, 216, 288].map((a) => <circle key={a} r="1.8" cx={7 * Math.cos(a * Math.PI / 180)} cy={7 * Math.sin(a * Math.PI / 180)} fill="#30343b" />)}
-              <rect x="-1.5" y="-11" width="3" height="7" fill="#F5C542" />
+              <rect x="-1.5" y="-11" width="3" height="7" fill="#E5BE65" />
               <circle r="3" fill="#30343b" />
             </g>
           </g>
         ))}
         {/* mudguards */}
-        <path d="M60 110 Q 88 84 116 110 M112 110 Q 140 84 168 110" stroke="#F5C542" strokeWidth="4" fill="none" />
+        <path d="M60 110 Q 88 84 116 110 M112 110 Q 140 84 168 110" stroke="#E5BE65" strokeWidth="4" fill="none" />
         <path d="M280 112 Q 306 86 332 112" stroke="#8a6200" strokeWidth="4" fill="none" />
         {/* exhaust puffs */}
         <g className="truck-smoke">

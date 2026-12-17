@@ -30,7 +30,7 @@ export default function Poster3D({ children, height = 'h-[460px]', image = 'sand
   const poster = (msg) => (
     <div className={`poster3d relative ${height} overflow-hidden rounded-2xl border border-white/10 bg-jl-char/40`}>
       <img {...imgProps(image, '(min-width: 1280px) 1240px, 100vw')} alt={label} width="1280" height="853" loading="lazy" decoding="async" className="absolute inset-0 h-full w-full object-cover" />
-      <div className="absolute inset-0 bg-gradient-to-t from-[#050a35] via-[#050a35]/40 to-transparent" />
+      <div className="absolute inset-0 bg-gradient-to-t from-[#211c13] via-[#211c13]/40 to-transparent" />
       <div className="absolute inset-x-0 bottom-0 flex flex-wrap items-center justify-between gap-3 p-5">
         <span className="rounded-full bg-black/60 px-3 py-1 text-[11px] font-bold uppercase tracking-widest text-jl-yellow">{msg}</span>
         {gl && !auto && !optIn && (
